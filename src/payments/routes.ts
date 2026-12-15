@@ -2,7 +2,7 @@ import { Router, type Request, type Response } from 'express';
 import { randomUUID } from 'node:crypto';
 import { findById, save, type Payment } from './store.js';
 
-const FEE_PAISE = 200;
+const FEE_PAISE = 2000;
 
 export const paymentsRouter = Router();
 
