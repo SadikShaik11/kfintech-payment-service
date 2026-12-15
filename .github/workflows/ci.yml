@@ -1,0 +1,31 @@
+# Name shown in the GitHub "Actions" tab
+name: CI
+
+# When should this run?
+on:
+  pull_request:        # when a pull request is opened or updated
+    branches: [main]   # only if it wants to merge into main
+
+# The work to do
+jobs:
+  build-and-test:            # job name; the rule set will ask for this
+    runs-on: ubuntu-latest   # a fresh Linux machine from GitHub
+
+    steps:                   # run top to bottom; a failure stops the rest
+      # 1. Download our code (the machine starts empty)
+      - uses: actions/checkout@v4
+
+      # 2. Install Node.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22   # same major version as the laptop
+          cache: npm         # reuse downloads so later runs are faster
+
+      # 3. Install the exact versions from package-lock.json
+      - run: npm ci
+
+      # 4. Compile TypeScript; type errors fail here
+      - run: npm run build
+
+      # 5. Run the tests
+      - run: npm test
