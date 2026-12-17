@@ -1,0 +1,31 @@
+pipeline {
+    agent any
+    environment {
+        // temporary: where Node lives on this Mac (we'll replace with a Jenkins tool later)
+        PATH = "/Users/sadikshaik/.nvm/versions/node/v22.9.0/bin:${env.PATH}"
+    }
+    stages {
+        stage('Install') {
+            steps {
+                sh 'npm ci'            // clean install from package-lock.json
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'npm run build'     // TypeScript -> dist/
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'npm test'          // 2 tests should pass
+            }
+        }
+    }
+
+    post {
+        success { echo 'Pipeline passed' }
+        failure { echo 'Pipeline failed: check the stage that turned red' }
+    }
+}
