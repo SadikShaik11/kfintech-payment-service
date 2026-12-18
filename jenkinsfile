@@ -17,10 +17,25 @@ pipeline {
                 sh 'npm test'
             }
         }
+        
+
+                stage('Use secret') {
+            steps {
+                withCredentials([string(credentialsId: 'payment-api-key', variable: 'PAYMENT_API_KEY')]) {
+                    sh 'echo "Key length: ${#PAYMENT_API_KEY}"'
+                    sh 'echo "Key value: $PAYMENT_API_KEY"'
+                }
+            }
+        }
+
+        
     }
 
     post {
         success { echo 'Build passed' }
         failure { echo 'Build failed' }
     }
+    
+
+    
 }
