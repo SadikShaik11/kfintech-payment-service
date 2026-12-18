@@ -21,9 +21,9 @@ pipeline {
 
                 stage('Use secret') {
             steps {
-                withCredentials([string(credentialsId: 'payment-api-key', variable: 'PAYMENT_API_KEY')]) {
-                    sh 'echo "Key length: ${#PAYMENT_API_KEY}"'
-                    sh 'echo "Key value: $PAYMENT_API_KEY"'
+                withCredentials([string(credentialsId: 'payment-api-key', variable: 'payment-secret')]) {
+                    sh 'echo "Key length: ${#payment-secret}"'
+                    sh 'echo "Key value: $payment-secret"'
                 }
             }
         }
